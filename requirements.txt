@@ -1,0 +1,6 @@
+# Python packages for the ss-finance conda environment (Python 3.12).
+# Set up once:
+#   conda create -n ss-finance python=3.12
+#   conda activate ss-finance
+#   pip install -r requirements.txt
+openpyxl==3.1.5

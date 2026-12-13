@@ -1,0 +1,15 @@
+# This repository is PUBLIC. Never commit real financial data or secrets.
+AceMoney/
+SourceData/
+*.amj
+*.pdf
+*.xml
+
+# Client names and business inputs
+Config/
+
+# Generated reports (finance.sqlite, Finance_*.xlsx)
+Output/
+
+# Workflow notes: bank account numbers, Google Sheet IDs and client names
+docs/WORKFLOW.md

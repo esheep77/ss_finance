@@ -1,0 +1,175 @@
+	Others
+交通	Transport
+交通:客運	Transport
+交通:捷運	Transport
+交通:計程車	Transport
+交通:飛機	Transport
+交通:高鐵	Transport
+交通機車	Transport
+交通機車:保險	Transport
+交通機車:停車	Transport
+交通機車:汽油	Transport
+交通機車:燃料使用費	Transport
+交通機車:維修	Transport
+交通機車:罰單	Transport
+交通汽車	Transport
+交通汽車:停車	Transport
+交通汽車:汽油	Transport
+交通汽車:維修	Transport
+交通腳踏車	Transport
+交通腳踏車:維修	Transport
+休閒	Emp Benefit
+休閒:影片	Emp Benefit
+休閒:運動	Emp Benefit
+保險	Others
+保險:健康保險	Emp Insurance
+保險:勞工保險	Emp Insurance
+保險:勞工退休金	Emp Insurance
+保險:汽車	Transport
+健康	Emp Benefit
+健康:器材	Emp Benefit
+健康:營養食品	Emp Benefit
+健康:藥方	Emp Benefit
+健康:醫院	Emp Benefit
+其它支出	Others
+其它收入	Others
+利息收入	Others
+勞務收入	Others
+實收資本	Others
+工資與薪水	Salary
+工資與薪水:特別報償	Salary
+帳單	Maintenance
+帳單:天然瓦斯	Maintenance
+帳單:抵押付款	Maintenance
+帳單:水費	Maintenance
+帳單:租金	Maintenance
+帳單:網址	Maintenance
+帳單:網路	Maintenance
+帳單:行動電話	Maintenance
+帳單:軟體AWS	Tools
+帳單:軟體Azure	Tools
+帳單:軟體Balsamiq	Tools
+帳單:軟體Basecamp	Tools
+帳單:軟體Breeze	Tools
+帳單:軟體ChatGPT	Tools
+帳單:軟體ClickUp	Tools
+帳單:軟體Cursor	Tools
+帳單:軟體GitHub	Tools
+帳單:軟體Google	Tools
+帳單:軟體Heroku	Tools
+帳單:軟體HipChat	Tools
+帳單:軟體OpenAI	Tools
+帳單:軟體SVN	Tools
+帳單:電話	Maintenance
+帳單:電費	Maintenance
+投資收入	Others
+捐贈	Others
+教育	Emp Benefit
+教育:天國文化	Emp Benefit
+教育:學費	Emp Benefit
+教育:烈火特會	Emp Benefit
+教育:訪韓特會	Emp Benefit
+書報雜誌	Tools
+有償支出	Recoverable Cost
+有償支出:AWS服務	Recoverable Cost
+有償支出:軟體Hotjar	Recoverable Cost
+服務	Others
+服務:住宿	Transport
+服務:公會	Tools
+服務印刷	Tools
+服務印刷:印章	Tools
+服務印刷:名片	Tools
+服務政府	Tools
+服務會計	Financial Service
+服務會計:一般會計	Financial Service
+服務會計:其他會計	Financial Service
+服務會計:會計師	Financial Service
+服務清潔	Maintenance
+服務裝修	Maintenance
+服務裝修:水電	Maintenance
+服務裝修:電腦/周邊	Tools
+服務裝修:飲水器	Maintenance
+服務郵件運送	Tools
+服務金融	Financial Service
+歸還收入	Others
+用品	Maintenance
+用品:夾架	Maintenance
+用品:工具	Maintenance
+用品:收納	Maintenance
+用品:踏墊	Maintenance
+用品:鑰鎖	Maintenance
+用品寢具	Maintenance
+用品寢具:枕	Maintenance
+用品寢具:被	Maintenance
+用品廚具	Maintenance
+用品廚具:鍋	Maintenance
+用品文具	Tools
+用品文具:信封	Tools
+用品文具:簿本	Tools
+用品服飾	Emp Benefit
+用品服飾:鞋	Emp Benefit
+用品清潔	Maintenance
+用品清潔:個人清潔用品	Emp Benefit
+用品清潔:垃圾袋	Maintenance
+用品清潔:衛生紙	Maintenance
+用品衛浴	Maintenance
+用品護具	Emp Benefit
+用品護具:口罩	Emp Benefit
+用品護具:安全帽	Emp Benefit
+用品雨具	Emp Benefit
+用品雨具:雨衣	Emp Benefit
+用品餐具	Maintenance
+用品餐具:碗	Maintenance
+用品餐具:筷	Maintenance
+直接成本	Recoverable Cost
+直接成本:營行匯費	Recoverable Cost
+直接成本:產品	Recoverable Cost
+直接成本:進口營業稅	Recoverable Cost
+直接成本:進口稅	Recoverable Cost
+直接成本:運費	Recoverable Cost
+研發替代役	Salary
+稅金	Tax
+稅金:Federal 所得稅 - 前年度	Tax
+稅金:其他	Tax
+稅金:利息稅	Tax
+稅金:營所稅	Tax
+稅金:營業稅	Tax
+稅金:薪資扣繳	Tax
+設備	Tools
+設備家具	Maintenance
+設備家具:床	Maintenance
+設備家具:桌	Maintenance
+設備家具:椅	Maintenance
+設備家具:櫃架	Maintenance
+設備電器	Maintenance
+設備電器配件	Maintenance
+設備電器配件:線材	Maintenance
+設備電器配件:電池	Maintenance
+設備電腦	Tools
+設備電腦配件	Tools
+設備電腦配件:供電	Tools
+設備電腦配件:儲存	Tools
+設備電腦配件:印刷	Tools
+設備電腦配件:攝影/像	Tools
+設備電腦配件:散熱	Tools
+設備電腦配件:網路	Tools
+設備電腦配件:聲音	Tools
+設備電腦配件:記憶體	Tools
+設備電腦配件:鍵盤滑鼠	Tools
+設備電腦配件:顯示	Tools
+走禱	Prayer Walk
+走禱:交通	Prayer Walk
+走禱:住宿	Prayer Walk
+走禱:門票	Prayer Walk
+走禱:餐飲食品	Prayer Walk
+走禱收入	Others
+軟體	Tools
+送禮	Others
+送禮:員工喜奠	Emp Benefit
+送禮:禮品	Others
+雜項	Others
+餐飲食品	Food
+服務:證件	Others
+換匯	Others
+帳單:軟體Supabase	Tools
+帳單:軟體Cloudflare	Tools
