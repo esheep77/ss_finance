@@ -3,7 +3,7 @@
 Replaces Setup.ps1 + SQL Server + finance.sql:
   1. read SourceData/skysource_yyyymmdd.xml (newest by default)
   2. write Output/finance.sqlite (table `trn`, same rows the old AccountTransaction held)
-  3. write SourceData/Finance_yyyymmdd.xlsx with the generated tabs
+  3. write Output/Skysource Finance <year> - actual to <Mon> (export <yyyy-mm-dd>).xlsx (and an old-layout copy)
 
 Usage:
   python Scripts/finance_report.py                 # newest export
@@ -307,6 +307,19 @@ def fx_rate():
     return rate
 
 
+BALANCE_TAB = "Monthly Balances"
+
+
+def report_name(snapshot: str, months: list[str], layout: str) -> str:
+    """e.g. `Skysource Finance 2026 - actual to Nov (export 2026-12-14).xlsx`; the year and month are the
+    last complete month's (the export's own month is partial)."""
+    y, m = int(months[-1][:4]), int(months[-1][5:])
+    last = date(y - (m == 1), 12 if m == 1 else m - 1, 1)
+    export = f"{snapshot[:4]}-{snapshot[4:6]}-{snapshot[6:]}"
+    old = " - old layout" if layout == "org" else ""
+    return f"Skysource Finance {last.year} - actual to {last:%b} (export {export}){old}.xlsx"
+
+
 def rate_note(short: bool = False) -> str:
     """The exchange rates a tab used, for its heading."""
     s = settings_values()
@@ -368,7 +381,7 @@ def write_workbook(rows, snapshot: str, layout: str = "new") -> Path:
 
     # ---- Balance Sheet: one row per month
     ws = wb.active
-    ws.title = "Balance Sheet"
+    ws.title = BALANCE_TAB
     twd_accounts = ["現金", "Tim借款", "富邦活存", "國泰活存", "富邦定存", "匯豐活存", "匯豐定存"]
     cols = ["年月", "主要收入備註", "台幣收入", "台幣支出", "台幣加總"] + BALANCE_ACCOUNTS + ["Check (加總 − 台幣帳戶)"]
     header(ws, cols, {2: 48})
@@ -450,7 +463,7 @@ def write_workbook(rows, snapshot: str, layout: str = "new") -> Path:
     for i, sheet in enumerate(front):
         wb.move_sheet(sheet, offset=i - wb.index(sheet))
     wb.active = 0
-    out = OUTPUT / (f"Finance_{snapshot}_org.xlsx" if layout == "org" else f"Finance_{snapshot}.xlsx")
+    out = OUTPUT / report_name(snapshot, months, layout)
     wb.save(out)
     print(f"  months {months[0]}..{months[-1]}, clients {len({c for _, c in by_client})}, "
           f"unnamed income rows {len(unnamed)}, missing rates {sorted(missing_rate)}")
@@ -678,7 +691,10 @@ def write_forecast(wb, rows, snapshot, months, ie, bal, header, income_by_month=
     data_month = months[-1]
     y, m = int(data_month[:4]), int(data_month[5:])
     last_full = date(y - (m == 1), 12 if m == 1 else m - 1, 1)
-    ws = wb.create_sheet(f"Forecast {last_full.strftime('%b')} {snapshot}")
+    n = int(settings.get("forecast_months", 12))
+    end_y, end_m = divmod(m - 1 + n - 1, 12)
+    end = date(y + end_y, end_m + 1, 1)
+    ws = wb.create_sheet(f"Cash Forecast {date(y, m, 1):%b%y}-{end:%b%y}")
     head = [FORECAST_HEAD.get(get_col(c), "") for c in range(1, 31)]
     header(ws, head, {1: 10, 2: 14, 23: 14})
     groups = monthly_expense_groups(rows)
@@ -725,7 +741,7 @@ def write_forecast(wb, rows, snapshot, months, ie, bal, header, income_by_month=
         ws[f"I{r}"] = f"=SUM(J{r}:U{r})"
         for i, name in enumerate(EXPENSE_COLUMNS):
             ws.cell(r, 10 + i, round(groups.get(mo, {}).get(name, 0.0)))
-        ws[f"W{r}"] = f"='Balance Sheet'!E{r}"
+        ws[f"W{r}"] = f"='{BALANCE_TAB}'!E{r}"
         ws[f"X{r}"] = f"=G{r}-W{r}"
         fmt(r, None)
     last_actual = len(months) + 1

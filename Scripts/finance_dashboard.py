@@ -1,4 +1,4 @@
-"""New report layout: Goal and Income Analysis pages, their data tabs, and the Pipeline.
+"""New report layout: Goal <year> and Client Income pages, their data tabs, and the Pipeline.
 
 Built by finance_report.write_workbook(layout="new"). Numbers for complete months come from the
 book; the export's month and later come from the regular income in Config/goal.csv, the PM's
@@ -409,7 +409,7 @@ def goal_data_tab(wb, year, year_months, data_month, months, fc, start, increase
     """All the numbers behind the Goal page. Fixed places: months rows 4-15, key numbers B19-B31,
     client groups by month rows 35-47, client table from row 52, pie groups H52.."""
     from openpyxl.styles import PatternFill
-    ws = wb.create_sheet("Goal Data")
+    ws = wb.create_sheet(f"Goal {year} Data")
     future_fill = PatternFill("solid", fgColor="FFF2CC")
     _heading(ws, "A1", f"Goal {year}: the numbers behind the Goal page (yellow = forecast)")
     ws["A2"] = rate_note()
@@ -534,13 +534,13 @@ def goal_page(wb, year, goal_cfg, gd, group_names, color, pipeline, data_month):
     from openpyxl.chart.marker import DataPoint
     from openpyxl.styles import Alignment, PatternFill
     d = gd["ws"]
-    D = "'Goal Data'!"
-    ws = wb.create_sheet("Goal")
+    D = f"'{d.title}'!"
+    ws = wb.create_sheet(f"Goal {year}")
     _page(ws)
     yellow = PatternFill("solid", fgColor="FFF2CC")
     ws["B1"] = goal_cfg.get("title", "").format(year=year)
     ws["B1"].font = _font(16, True)
-    ws["B2"] = f'="Actual to "&TEXT({D}B23,"mmm yyyy")&"; forecast from {data_month} (the export month). Numbers: Goal Data tab."'
+    ws["B2"] = f'="Actual to "&TEXT({D}B23,"mmm yyyy")&"; forecast from {data_month} (the export month). Numbers: {d.title} tab."'
     ws["B2"].font = _font(9, False, MUTED)
     ws["B3"] = rate_note(short=True)
     ws["B3"].font = _font(8, False, MUTED)
@@ -631,7 +631,7 @@ def goal_page(wb, year, goal_cfg, gd, group_names, color, pipeline, data_month):
         ws[f"K{r}"] = f"={D}J{r1 + k}"
         ws[f"J{r}"].number_format, ws[f"K{r}"].number_format = TWD_FMT, "0%"
         ws[f"I{r}"].font = _font(10, True, color[grp] if grp != "Others" else MUTED)
-    ws[f"I{52 + len(group_names)}"] = f"Others = the clients after the top {len(group_names) - 1}; all clients are in Goal Data."
+    ws[f"I{52 + len(group_names)}"] = f"Others = the clients after the top {len(group_names) - 1}; all clients are in {d.title}."
     ws[f"I{52 + len(group_names)}"].font = _font(8, False, MUTED)
 
     r = 68
@@ -657,7 +657,7 @@ def goal_page(wb, year, goal_cfg, gd, group_names, color, pipeline, data_month):
 
 def income_data_tab(wb, by_client, yearly_rates, usd, aud, year, data_month, min_share):
     """Data behind the Income Analysis page (rows 3-13) and every client for every year (row 17 on)."""
-    ws = wb.create_sheet("Income Data")
+    ws = wb.create_sheet("Client Income Data")
     per = defaultdict(lambda: defaultdict(float))
     for (mo, c), cur in by_client.items():
         y = int(mo[:4])
@@ -729,13 +729,13 @@ def income_page(wb, idata):
     from openpyxl.chart import BarChart, Reference
     from openpyxl.styles import Alignment
     d = idata["ws"]
-    D = "'Income Data'!"
+    D = f"'{d.title}'!"
     y0, y1, y2 = idata["last3"]
-    ws = wb.create_sheet("Income Analysis")
+    ws = wb.create_sheet(f"Client Income {y0}-{y2}")
     _page(ws)
     ws["B1"] = f"Client income, {y0}–{y2}"
     ws["B1"].font = _font(16, True)
-    ws["B2"] = f"Actual client income (勞務收入 and 銷售收入); {y2} is to date. Every client and year: Income Data tab."
+    ws["B2"] = f"Actual client income (勞務收入 and 銷售收入); {y2} is to date. Every client and year: {d.title} tab."
     ws["B2"].font = _font(9, False, MUTED)
     ws["B3"] = rate_note(short=True)
     ws["B3"].font = _font(8, False, MUTED)

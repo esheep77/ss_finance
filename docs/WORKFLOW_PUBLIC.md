@@ -10,7 +10,7 @@ out. The full working notes are in `docs/WORKFLOW.md`, which is kept out of the 
 |---|------|------|-------|--------|
 | 1 | Update the AceMoney book | AceMoney (by hand) | Bank and credit card statements, the expense and invoice Google Sheets | `AceMoney/<book>.amj` |
 | 2 | Export the book to XML | AceMoney (by hand) | The book | `SourceData/skysource_yyyymmdd.xml` |
-| 3 | Build the report | `Scripts/finance_report.py` (Python + SQLite) | The XML export, `Config/` | `Output/Finance_yyyymmdd.xlsx`, `Output/finance.sqlite` |
+| 3 | Build the report | `Scripts/finance_report.py` (Python + SQLite) | The XML export, `Config/` | `Output/Skysource Finance <year> - actual to <Mon> (export <date>).xlsx`, `Output/finance.sqlite` |
 | 4 | Share the report | Excel / Google Sheets | The workbook | The yearly report |
 
 `AceMoney/`, `SourceData/`, `Config/` and `Output/` are gitignored. They hold the real book,
@@ -123,8 +123,9 @@ python Scripts/finance_report.py 20261214   # or a given export date
 It writes, in `Output/`:
 - `finance.sqlite`: table `trn`, one row per transaction (a transfer is two rows), and
   `expense_category` from `Database/ExpenseCategory.csv`.
-- `Finance_<yyyymmdd>.xlsx`: the new layout.
-- `Finance_<yyyymmdd>_org.xlsx`: the old layout (Forecast, Goal Actual, Balance Sheet, Income by
+- `Skysource Finance <year> - actual to <Mon> (export <yyyy-mm-dd>).xlsx`: the new layout. `<year>` and
+  `<Mon>` are the last complete month (the export's own month is partial).
+- The same name plus ` - old layout`: the old layout (Cash Forecast, Goal Actual, Monthly Balances, Income by
   Client Detail, Notes), kept while users change over.
 
 ### New layout
@@ -134,13 +135,13 @@ data tabs, so the pages stay tidy and every number can be checked.
 
 | Tab | What it shows |
 |---|---|
-| **Goal** | Score cards (goal for the year, cash now vs target, projected year end, client revenue vs the revenue goal); cash position vs the target path; client revenue by month (forecast lighter) with % of the revenue goal; client share of the year (top `pie_clients`, the rest as Others); expected non-regular income from the Pipeline |
-| **Forecast** | Month by month: foreign balances, TWD income, 12 expense groups and the balance, actual to the export month, then `forecast_months` forecast rows from `Config/forecast.csv`. Check column X must be 0 |
-| **Income Analysis** | Last 3 years: score cards, top 10 clients by year, client-share pies for 3 years and all time, top 10 table |
+| **Goal `<year>`** | Score cards (goal for the year, cash now vs target, projected year end, client revenue vs the revenue goal); cash position vs the target path; client revenue by month (forecast lighter) with % of the revenue goal; client share of the year (top `pie_clients`, the rest as Others); expected non-regular income from the Pipeline |
+| **Cash Forecast `<MonYY>-<MonYY>`** | Month by month: foreign balances, TWD income, 12 expense groups and the balance, actual to the export month, then `forecast_months` forecast rows from `Config/forecast.csv`. Check column X must be 0 |
+| **Client Income `<y-2>-<y>`** | Last 3 years: score cards, top 10 clients by year, client-share pies for 3 years and all time, top 10 table |
 | **Pipeline** | The PM's expected non-regular income and what the report did with each item |
-| **Goal Data** | The numbers behind Goal: one row per month (client revenue, other income & FX, spending, net change, cash position, target, % of the revenue goal), key numbers, client groups |
-| **Income Data** | The numbers behind Income Analysis, and every client for every year |
-| **Balance Sheet** | Monthly TWD income, expense, running total and month-end balance per account; check column must be 0 |
+| **Goal `<year>` Data** | The numbers behind Goal: one row per month (client revenue, other income & FX, spending, net change, cash position, target, % of the revenue goal), key numbers, client groups |
+| **Client Income Data** | The numbers behind Client Income, and every client for every year |
+| **Monthly Balances** | Monthly TWD income, expense, running total and month-end balance per account; check column must be 0 |
 | **Income by Client Detail** | One row per client per month (service and sales income), per currency and in TWD |
 | **Notes** | Things to fix: income without a client name, expense categories missing from `ExpenseCategory.csv`, overdue Pipeline items |
 
